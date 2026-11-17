@@ -44,7 +44,7 @@ Features that are disabled in the config (email, captcha, premium, skins) are ma
 | `/jl rename <old> <new>` | `justlogin.admin.rename` | Rename an account, keeping its `game_uuid` |
 | `/jl merge <source> <target>` | `justlogin.admin.merge` | Merge source into target, keeping the target's `game_uuid`; deletes the source record |
 | `/jl gui [page]` | `justlogin.admin.gui` | Chest-GUI account browser |
-| `/jl import [auto\|authme\|fastlogin\|librelogin\|loginsecurity\|nlogin\|openlogin\|limboauth\|authy] [--dry-run]` | `justlogin.admin.import` | Migrate from other plugins – see [Migration](Migration) |
+| `/jl import [auto\|authme\|fastlogin\|librelogin\|loginsecurity\|nlogin\|openlogin\|limboauth\|authy] [--dry-run] [--ssl-mode=<mode>] [--keep-offline-uuid]` | `justlogin.admin.import` | Migrate from other plugins – see [Migration](Migration) |
 | `/jl skin <player> <target\|reset>` | `justlogin.admin.skin` | Set / reset another player's skin |
 | `/jl editor [page]` | `justlogin.editor` | Export an encrypted [Web Editor](Web-Editor) session |
 | `/jl applyedits <code\|confirm>` | `justlogin.editor` | Preview, then apply Web Editor changes |

@@ -8,6 +8,7 @@ Always start with the console: JustLogin prints **one clear line** for fatal pro
 | :--- | :--- |
 | Plugin disables itself right after start | Read the error line right above it: a bad `proxy.*` setting, a database that can't be opened, or missing libraries |
 | `Cannot download libraries` / driver errors | First start needs internet to fetch `libraries.txt` dependencies. Allow outbound HTTPS or start once on a connected host and copy the downloaded libraries |
+| Import fails with `Self signed certificates ... sslMode=trust` | Add `--ssl-mode=trust` to the import command or set `storage.mariadb.ssl-mode` (see [Migration](Migration)) |
 | Database connection error with MariaDB | Check host / port / user / password / `ssl-mode`, that the schema exists and the user may connect from the server's IP |
 | `proxy.enabled=true cannot use proxy.mode=standalone` | Set `proxy.mode: velocity` or `bungee` |
 | `proxy.shared-secret ... at least 16 characters` | Set a long secret, identical on proxy and Paper |
