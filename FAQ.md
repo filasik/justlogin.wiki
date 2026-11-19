@@ -36,6 +36,9 @@ Mojang session / skin lookups, GitHub update checks, bStats, the (encrypted) Web
 ### Can I change the messages / language?
 Yes – edit `messages_<locale>.yml`; see [Messages and Localization](Messages-and-Localization). Bundled: English, Czech, Slovak.
 
+### Does the 2FA QR code use an online QR service?
+No. The QR code is generated on the server and drawn on a client-only map; nothing is sent anywhere and no item is added to the inventory. See [Two-Factor Authentication](Two-Factor-Authentication#the-qr-map).
+
 ### Can I have 2FA mandatory?
 2FA is optional for players; you can reset it for anyone (`/jl reset2fa`). Requiring it for staff is a policy decision on your side.
 

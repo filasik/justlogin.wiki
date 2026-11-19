@@ -12,7 +12,8 @@ All commands are Brigadier commands with full tab completion (including stored a
 | `/changepassword <old> <new>` | `/changepass`, `/cp` | `justlogin.use` | Change your password (invalidates sessions) |
 | `/unregister <password>` | – | `justlogin.use` | Permanently delete your own account |
 | `/captcha <code>` | – | `justlogin.use` | Solve the anti-bot captcha |
-| `/2fa setup` | – | `justlogin.2fa` | Create a TOTP secret and `otpauth://` link |
+| `/2fa setup` | – | `justlogin.2fa` | Create a TOTP secret, `otpauth://` link and (optionally) a temporary QR map |
+| `/2fa cancel` | – | `justlogin.2fa` | Discard a pending setup and hide the QR map |
 | `/2fa confirm <code>` | – | `justlogin.2fa` | Activate 2FA and receive 8 backup codes |
 | `/2fa verify <code>` | – | `justlogin.2fa` | Complete login with a TOTP or backup code |
 | `/2fa disable <code>` | – | `justlogin.2fa` | Turn 2FA off (needs a valid code) |
@@ -46,7 +47,7 @@ Features that are disabled in the config (email, captcha, premium, skins) are ma
 | `/jl gui [page]` | `justlogin.admin.gui` | Chest-GUI account browser |
 | `/jl import [auto\|authme\|fastlogin\|librelogin\|loginsecurity\|nlogin\|openlogin\|limboauth\|authy] [--dry-run] [--ssl-mode=<mode>] [--keep-offline-uuid]` | `justlogin.admin.import` | Migrate from other plugins – see [Migration](Migration) |
 | `/jl skin <player> <target\|reset>` | `justlogin.admin.skin` | Set / reset another player's skin |
-| `/jl editor [page]` | `justlogin.editor` | Export an encrypted [Web Editor](Web-Editor) session |
+| `/jl editor [page]` | `justlogin.editor` | Export an encrypted [Web Editor](Web-Editor) session (accounts ordered by most recent login) |
 | `/jl applyedits <code\|confirm>` | `justlogin.editor` | Preview, then apply Web Editor changes |
 
 ## Permissions

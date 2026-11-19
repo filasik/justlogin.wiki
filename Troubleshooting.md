@@ -54,6 +54,8 @@ Always start with the console: JustLogin prints **one clear line** for fatal pro
 | Valid code rejected | Phone clock drift (enable automatic time); raise `totp.window-steps` to 2 if needed. A code can only be used once |
 | *"Could not verify 2FA secret due to a server key error"* | `secrets.key` was changed or lost. `/jl reset2fa <player>` and have players set 2FA up again |
 | Lost authenticator and backup codes | `/jl reset2fa <player>` |
+| No QR map during `/2fa setup` | `totp.qr-map-enabled: false`, or the client could not show it. Use the secret key / URI from chat |
+| QR map vanished before scanning | It hides on slot change, inventory use, teleport, etc. and after 120 s. Run `/2fa setup` again and keep still |
 
 ## Email recovery
 
@@ -68,6 +70,7 @@ Always start with the console: JustLogin prints **one clear line** for fatal pro
 | :--- | :--- |
 | Link expired | Snapshots live `editor.ttl-seconds` (default 1800 s); run `/jl editor` again |
 | Can't reach the relay | Outbound HTTPS to `editor.relay-url` blocked, use `editor.local-http.enabled: true` |
+| Upload fails with HTTP 403, or the editor shows HTTP 404 | You are on 1.0.2 or older with the old `bytebin.lucko.me` relay. Update to 1.0.3+; the default relay is migrated to `https://bytebin.justlogin.net` automatically |
 | `applyedits` code rejected | Wrong / expired code, or the snapshot belongs to another page / server |
 
 ## Import

@@ -14,13 +14,16 @@ A browser UI for reviewing and bulk-editing accounts, with **end-to-end encrypti
 4. In-game: `/jl applyedits <code>` – shows the diff for review.
 5. If it is correct: `/jl applyedits confirm`.
 
-Nothing changes on the server until you confirm. Snapshots expire after `editor.ttl-seconds` (default 30 min) and are split into pages of `editor.page-size` accounts (default 500).
+Nothing changes on the server until you confirm. Snapshots expire after `editor.ttl-seconds` (default 30 min) and are split into pages of `editor.page-size` accounts (default 500). Accounts are ordered by **most recent login first**, so page 1 holds your active players; accounts that never logged in come last.
+
+The link carries the relay address, so the browser always reads from and writes to the same relay as your server. The decryption key stays in the `#fragment` and is never sent to the relay.
 
 ## Hosted vs. local
 
 | Mode | How |
 | :--- | :--- |
-| Hosted (default) | `editor.web-url: https://justlogin.net`, encrypted data stored at `editor.relay-url` (Bytebin) |
+| Hosted (default) | `editor.web-url: https://justlogin.net`, encrypted data stored at `editor.relay-url` (`https://bytebin.justlogin.net`, a Bytebin-compatible relay run by JustLogin) |
+| Own relay | Set `editor.relay-url` to your own Bytebin instance; the hosted editor follows the URL in the link |
 | Local only | `editor.local-http.enabled: true` – serves the editor and a temporary relay on `http://127.0.0.1:8787/` (`bind` / `port` configurable); nothing leaves the machine |
 
 For strict privacy, use the local mode or `/jl gui`.

@@ -27,6 +27,7 @@
 - **Dialog password fields are not masked.** Vanilla Minecraft dialogs show typed characters. The dialog header shows a warning icon. Servers that want masked input can use `login.ui: command` (the chat itself is not echoed to others).
 - **BungeeCord legacy forwarding can be spoofed** if backend ports are reachable. Firewall them and use BungeeGuard.
 - **Shared IPs** (schools, NAT): rate limits are tracked per account + IP and per IP separately so one attacker does not lock out a whole network immediately; tune `rate-limit.*` for your setup.
+- **2FA QR map** shows the TOTP secret on screen during setup. Screenshots or a modified client can keep it. Disable with `totp.qr-map-enabled: false` if that worries you.
 - **Web Editor relay** stores an encrypted snapshot with account names and UUIDs; use local mode if that is unacceptable ([Web Editor](Web-Editor)).
 
 ## External connections
@@ -38,7 +39,7 @@ JustLogin contacts only the following. Passwords are never sent anywhere.
 | Mojang `sessionserver.mojang.com` | Verify `/premium` sessions (`hasJoined`), fetch signed skin textures | `premium.standalone-enabled: false`, `skins.enabled: false` |
 | GitHub Releases API | Update check (at startup and every 12 h) | `update-check: false` |
 | [bStats](https://bstats.org) | Anonymous usage statistics, plugin ID 35316 | `metrics: false` or the global bStats opt-out |
-| Web Editor relay (`justlogin.net` / Bytebin) | Receives only an AES-256-GCM encrypted snapshot | Don't use `/jl editor`, or `editor.local-http.enabled: true` |
+| Web Editor (`justlogin.net`) and relay (`bytebin.justlogin.net`) | Receives only an AES-256-GCM encrypted snapshot | Don't use `/jl editor`, or `editor.local-http.enabled: true` |
 | Your SMTP server | Account recovery emails | Leave `email.enabled: false` |
 
 ## Hardening checklist

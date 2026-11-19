@@ -4,6 +4,12 @@ All options live in `plugins/JustLogin/config.yml` and are commented in the file
 
 `config-version` is managed by the plugin. When you update JustLogin, new options are merged into your file with their comments, a backup `config.yml.bak-v<n>` is written first, and **your values are never overwritten**. Renamed options are migrated automatically.
 
+| `config-version` | Introduced in | Change |
+| :--- | :--- | :--- |
+| `6` | 1.0.1 | One `skins:` option renamed (migrated automatically) |
+| `7` | 1.0.3 | `editor.relay-url` moved from `https://bytebin.lucko.me` to `https://bytebin.justlogin.net`. Only the old default value is migrated; a custom relay URL is kept |
+| `8` | 1.0.5 | Added `totp.qr-map-enabled` |
+
 > Tip: you can also edit accounts, not settings, with the [Web Editor](Web-Editor).
 
 ## General
@@ -81,6 +87,7 @@ Raising Argon2 memory / iterations makes brute-force harder but costs CPU and RA
 
 | Key | Default | Description |
 | :--- | :--- | :--- |
+| `qr-map-enabled` | `true` | During `/2fa setup`, show the authenticator QR code on a temporary **client-only** map in the held slot (max. 120 s). No real item or saved map is ever created; the manual key is always shown too |
 | `issuer` | `JustLogin` | Label shown in authenticator apps – set it to your server name |
 | `window-steps` | `1` | Allowed clock drift (± 30 s per step) |
 
@@ -139,8 +146,8 @@ See [Web Editor](Web-Editor).
 | Key | Default | Description |
 | :--- | :--- | :--- |
 | `web-url` | `https://justlogin.net` | Hosted editor URL |
-| `relay-url` | `https://bytebin.lucko.me` | Relay that stores the **encrypted** snapshot |
-| `page-size` | `500` | Accounts per exported page |
+| `relay-url` | `https://bytebin.justlogin.net` | JustLogin-hosted, Bytebin-compatible relay that stores the **encrypted** snapshot. You can point it at your own Bytebin instance |
+| `page-size` | `500` | Accounts per exported page (most recent login first) |
 | `ttl-seconds` | `1800` | Snapshot lifetime |
 | `local-http.enabled` | `false` | Serve the editor on loopback instead of using the hosted one |
 | `local-http.bind` / `port` | `127.0.0.1` / `8787` | Loopback address |
